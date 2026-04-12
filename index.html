@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RJ Smartphone Lelystad - Professionele Telefoon & Laptop Reparatie</title>
+    <meta name="description" content="RJ Smartphone Lelystad - Vakkundige reparatie van smartphones, tablets en laptops. Schermreparatie, batterij vervangen en meer. Bezoek ons aan de Weversstraat 2.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/ce022dA.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <!-- Top Bar: Logo, Search, Actions -->
+        <div class="nav-top">
+            <div class="container nav-top-inner">
+                <a href="index.html" class="logo">
+                    <img src="https://i.imgur.com/wCDJBuz.png" alt="RJ Smartphone Lelystad" class="logo-img">
+                </a>
+                <div class="nav-search">
+                    <div class="search-wrapper" id="searchWrapper">
+                        <form class="search-inline" onsubmit="return false;">
+                            <input type="text" id="searchInput" placeholder="Zoek op merk, model, dienst..." autocomplete="off">
+                            <button type="button" class="search-inline-btn"><i class="fas fa-search"></i></button>
+                        </form>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="https://wa.me/31684097299" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="tel:0684097299" class="btn btn-primary">
+                        <i class="fas fa-phone"></i> Bel Ons
+                    </a>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Menu openen">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <!-- Bottom Bar: Navigation Links -->
+        <div class="nav-bottom">
+            <div class="container">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle"><i class="fas fa-wrench"></i> Reparaties <i class="fas fa-chevron-down dropdown-arrow"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="apple.html"><i class="fab fa-apple"></i> Apple / iPhone</a></li>
+                            <li><a href="samsung.html"><span class="brand-letter">S</span> Samsung</a></li>
+                            <li><a href="google-pixel.html"><i class="fab fa-google"></i> Google Pixel</a></li>
+                            <li><a href="oppo.html"><span class="brand-letter">O</span> OPPO</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="index.html#diensten"><i class="fas fa-cogs"></i> Diensten</a></li>
+                    <li><a href="index.html#producten"><i class="fas fa-shopping-bag"></i> Te Koop</a></li>
+                    <li><a href="index.html#werkwijze"><i class="fas fa-list-ol"></i> Werkwijze</a></li>
+                    <li><a href="index.html#over-ons"><i class="fas fa-users"></i> Over Ons</a></li>
+                    <li><a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">Professionele Reparatiedienst</span>
+                <h1>Uw apparaat kapot? <br><span class="text-gradient">Wij repareren het.</span></h1>
+                <p>Specialist in het repareren van smartphones, tablets en laptops. Snelle service, scherpe prijzen en altijd met hoogwaardige onderdelen.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar-check"></i> Maak een Afspraak
+                    </a>
+                    <a href="#diensten" class="btn btn-outline btn-lg">
+                        Bekijk Diensten <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-target="500">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Reparaties</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="4">0</span><span class="stat-decimal">.5</span>
+                        <span class="stat-label">Google Score</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="100">0</span><span class="stat-plus">%</span>
+                        <span class="stat-label">Tevredenheid</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <img src="https://i.imgur.com/ce022dA.png" alt="RJ Smartphone icoon" class="phone-icon-img">
+                        <span>Reparatie Expert</span>
+                    </div>
+                </div>
+                <div class="floating-card card-1">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Garantie</span>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-bolt"></i>
+                    <span>Snelle Service</span>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-star"></i>
+                    <span>Top Kwaliteit</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 720,0 1440,60 L1440,120 L0,120 Z" fill="#ffffff"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Diensten Section -->
+    <section class="section diensten-v2" id="diensten">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Onze Diensten</span>
+                <h2>Professionele reparatie voor elk probleem</h2>
+                <p>Snel, vakkundig en met keuze uit originele of hoogwaardige onderdelen.</p>
+            </div>
+            <div class="diensten-showcase">
+                <div class="dienst-big">
+                    <div class="dienst-big-icon"><i class="fas fa-mobile-screen"></i></div>
+                    <div class="dienst-big-content">
+                        <h3>Scherm Reparatie</h3>
+                        <p>Gebroken of gebarsten scherm? Wij plaatsen een nieuw LCD/OLED scherm van A+ kwaliteit. U kiest zelf: origineel of hoogwaardig compatibel.</p>
+                        <div class="dienst-tags">
+                            <span class="repair-tag">Alle merken</span>
+                            <span class="repair-tag">A+ kwaliteit</span>
+                            <span class="repair-tag">Garantie</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dienst-small-grid">
+                    <div class="dienst-small">
+                        <div class="dienst-small-icon"><i class="fas fa-battery-full"></i></div>
+                        <h4>Batterij Vervangen</h4>
+                        <p>Nieuwe batterij, weer een hele dag mee.</p>
+                    </div>
+                    <div class="dienst-small">
+                        <div class="dienst-small-icon"><i class="fas fa-plug"></i></div>
+                        <h4>Oplaadpoort</h4>
+                        <p>USB-C of Lightning poort vervangen.</p>
+                    </div>
+                    <div class="dienst-small">
+                        <div class="dienst-small-icon"><i class="fas fa-shield-halved"></i></div>
+                        <h4>Achterkant Glas</h4>
+                        <p>Alleen het glas, snel en netjes gerepareerd.</p>
+                    </div>
+                    <div class="dienst-small">
+                        <div class="dienst-small-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h4>Software & OS</h4>
+                        <p>Virus verwijdering en OS installatie.</p>
+                    </div>
+                    <div class="dienst-small">
+                        <div class="dienst-small-icon"><i class="fas fa-database"></i></div>
+                        <h4>Gegevensherstel</h4>
+                        <p>Foto's, contacten en bestanden terughalen.</p>
+                    </div>
+                    <div class="dienst-small">
+                        <div class="dienst-small-icon"><i class="fas fa-laptop"></i></div>
+                        <h4>Laptop Reparatie</h4>
+                        <p>Windows en Mac laptop reparaties.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="diensten-note">
+                <i class="fas fa-info-circle"></i>
+                <p>Bij elke reparatie kunt u kiezen tussen <strong>originele onderdelen</strong> of <strong>hoogwaardige compatibele onderdelen</strong> - u beslist, wij adviseren.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Producten Te Koop Section -->
+    <section class="section producten-shop" id="producten">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Te Koop</span>
+                <h2>Producten te koop</h2>
+                <p>Tweedehands en refurbished apparaten, hoesjes, accessoires en meer. Alles getest en klaar voor gebruik.</p>
+            </div>
+            <div class="shop-filters">
+                <button class="shop-filter active" data-filter="all">Alles</button>
+                <button class="shop-filter" data-filter="telefoon">Telefoons</button>
+                <button class="shop-filter" data-filter="tablet">Tablets</button>
+                <button class="shop-filter" data-filter="laptop">Laptops</button>
+                <button class="shop-filter" data-filter="accessoire">Accessoires</button>
+            </div>
+            <div class="shop-grid" id="shopGrid">
+                <div class="shop-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Producten laden...</p>
+                </div>
+            </div>
+            <div class="shop-empty" id="shopEmpty" style="display:none;">
+                <i class="fas fa-box-open"></i>
+                <p>Geen producten gevonden in deze categorie.</p>
+            </div>
+            <div class="products-cta">
+                <p><i class="fas fa-store"></i> Alle producten zijn beschikbaar in onze winkel. Online bestellen is niet mogelijk.</p>
+                <a href="index.html#contact" class="btn btn-primary">
+                    <i class="fas fa-phone"></i> Neem Contact Op
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Werkwijze Section -->
+    <section class="section werkwijze" id="werkwijze">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Werkwijze</span>
+                <h2>Hoe werkt het?</h2>
+                <p>In drie eenvoudige stappen is uw apparaat weer als nieuw.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Neem Contact Op</h3>
+                        <p>Bel, WhatsApp of mail ons met uw probleem. Wij geven u direct een indicatie van de kosten en reparatietijd.</p>
+                        <div class="step-actions">
+                            <a href="tel:0684097299" class="step-link"><i class="fas fa-phone"></i> Bellen</a>
+                            <a href="https://wa.me/31684097299" class="step-link" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-dot"></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Breng Uw Apparaat Langs</h3>
+                        <p>Kom langs bij onze winkel aan de Weversstraat 2 in Lelystad. Wij bekijken uw apparaat en gaan direct aan de slag.</p>
+                    </div>
+                </div>
+                <div class="step-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-dot"></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Ontvang Uw Apparaat Terug</h3>
+                        <p>Uw apparaat is gerepareerd en getest. U ontvangt het terug in perfecte staat, met garantie op de reparatie.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Over Ons Section -->
+    <section class="section over-ons" id="over-ons">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-badge">Over Ons</span>
+                    <h2>Vakmanschap & Ervaring</h2>
+                    <p class="about-lead">Bij RJ Smartphone Lelystad zijn we een team van bekwame technici met jarenlange ervaring in de tech-reparatiebranche.</p>
+                    <p>Onze expertise bestrijkt een breed spectrum aan apparaten: laptops, desktops, smartphones, tablets en meer. Wij combineren innovatieve technologie met vakmanschap om uw apparaat zo snel mogelijk te repareren.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                            <div>
+                                <h4>Professioneel</h4>
+                                <p>Gekwalificeerde technici met jarenlange ervaring.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div>
+                                <h4>Betrouwbaar</h4>
+                                <p>Transparante prijzen en garantie op elke reparatie.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-microchip"></i></div>
+                            <div>
+                                <h4>Originele Onderdelen</h4>
+                                <p>Wij werken uitsluitend met hoogwaardige onderdelen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-card-stack">
+                        <div class="about-stat-card">
+                            <div class="about-stat-icon"><i class="fas fa-star"></i></div>
+                            <div class="about-stat-number">4.5/5</div>
+                            <div class="about-stat-label">Google Score</div>
+                        </div>
+                        <div class="about-stat-card">
+                            <div class="about-stat-icon"><i class="fas fa-tools"></i></div>
+                            <div class="about-stat-number">500+</div>
+                            <div class="about-stat-label">Reparaties</div>
+                        </div>
+                        <div class="about-stat-card">
+                            <div class="about-stat-icon"><i class="fas fa-heart"></i></div>
+                            <div class="about-stat-number">100%</div>
+                            <div class="about-stat-label">Inzet</div>
+                        </div>
+                    </div>
+                    <div class="about-quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"We zullen het repareren, totdat we het maken"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="section tips-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Tips</span>
+                <h2>Bescherm uw apparaat</h2>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Gebruik een hoesje</h4>
+                    <p>Investeer in een kwalitatief goed telefoonhoesje om uw toestel te beschermen tegen val- en stootschade.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-download"></i></div>
+                    <h4>Veilig downloaden</h4>
+                    <p>Download alleen apps en bestanden van vertrouwde bronnen zoals de App Store of Google Play.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-lock"></i></div>
+                    <h4>Sterk wachtwoord</h4>
+                    <p>Stel een sterk wachtwoord of biometrisch slot in om uw gegevens te beschermen.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-wifi"></i></div>
+                    <h4>Connecties uit</h4>
+                    <p>Schakel Bluetooth, Wi-Fi en GPS uit wanneer u ze niet gebruikt om batterij te besparen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Contact</span>
+                <h2>Neem contact met ons op</h2>
+                <p>Heeft u een vraag of wilt u een afspraak maken? Wij staan voor u klaar!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-cards">
+                    <a href="tel:0684097299" class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Bel Ons</h4>
+                        <p>06 8409 7299</p>
+                    </a>
+                    <a href="https://wa.me/31684097299" class="contact-card" target="_blank" rel="noopener">
+                        <div class="contact-card-icon whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h4>WhatsApp</h4>
+                        <p>Stuur een bericht</p>
+                    </a>
+                    <a href="mailto:contact@rjsmartphonelelystad.nl" class="contact-card">
+                        <div class="contact-card-icon email">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>E-mail</h4>
+                        <p>contact@rjsmartphonelelystad.nl</p>
+                    </a>
+                    <div class="contact-card location">
+                        <div class="contact-card-icon location-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Bezoek Ons</h4>
+                        <p>Weversstraat 2<br>8223 AC Lelystad</p>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2419.0!2d5.483365!3d52.520154!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zWeversstraat+2+Lelystad!5e0!3m2!1snl!2snl!4v1700000000000"
+                        width="100%"
+                        height="100%"
+                        style="border:0; border-radius: 16px;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Locatie RJ Smartphone Lelystad">
+                    </iframe>
+                </div>
+            </div>
+            <div class="social-links">
+                <h4>Volg ons op social media</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/marketplace/profile/725721575/?ref=permalink&tab=listings" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/rjsmartphonelelystad/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.marktplaats.nl/u/rj-smartphone-lelystad/38123132/" target="_blank" rel="noopener" aria-label="Marktplaats"><i class="fas fa-store"></i></a>
+                    <a href="https://wa.me/31684097299" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">RJ</span>
+                        <div class="logo-text">
+                            <span class="logo-name">Smartphone</span>
+                            <span class="logo-city">Lelystad</span>
+                        </div>
+                    </a>
+                    <p>Technische redders die uw mobiele telefoon en computer redden. Professioneel, snel en betrouwbaar.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Diensten</h4>
+                    <ul>
+                        <li><a href="#diensten">Scherm Reparatie</a></li>
+                        <li><a href="#diensten">Batterij Vervangen</a></li>
+                        <li><a href="#diensten">Oplaadpoort</a></li>
+                        <li><a href="#diensten">Software & OS</a></li>
+                        <li><a href="#diensten">Gegevensherstel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Snelkoppelingen</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#diensten">Diensten</a></li>
+                        <li><a href="#producten">In de Winkel</a></li>
+                        <li><a href="#over-ons">Over Ons</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Weversstraat 2, 8223 AC Lelystad</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:0684097299">06 8409 7299</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:contact@rjsmartphonelelystad.nl">contact@rjsmartphonelelystad.nl</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 RJ Smartphone Lelystad. Alle rechten voorbehouden.</p>
+                <p class="footer-credit">Gemaakt door <a href="https://techazura.nl" target="_blank" rel="noopener">TechAzura</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/31684097299" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
