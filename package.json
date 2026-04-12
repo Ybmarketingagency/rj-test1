@@ -1,0 +1,10 @@
+{
+  "name": "rj-smartphone-website",
+  "version": "1.0.0",
+  "description": "RJ Smartphone Lelystad - Professionele telefoon & laptop reparatie website",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve . -l 3000",
+    "build": "echo 'Static site - no build needed'"
+  }
+}
