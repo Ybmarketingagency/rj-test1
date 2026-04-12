@@ -1508,13 +1508,13 @@ img {
 }
 
 .rs-footer-main {
-    background: linear-gradient(180deg, #e09900 0%, #080808 100%);
+    background: linear-gradient(180deg, #e09900 0%, #1a1a1a 60%, #080808 100%);
     padding: 80px 0 60px;
 }
 
 .rs-footer-grid {
     display: grid;
-    grid-template-columns: 2fr 3fr;
+    grid-template-columns: 1fr 1fr;
     gap: 60px;
     align-items: start;
 }
@@ -1526,14 +1526,20 @@ img {
     gap: 14px;
 }
 
+.rs-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
 .rs-footer-form input,
 .rs-footer-form textarea {
     width: 100%;
-    padding: 14px 18px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 2px solid #f5cb8a;
-    border-radius: 8px;
-    color: rgba(255, 255, 255, 0.85);
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(245, 203, 138, 0.6);
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.9);
     font-size: 0.95rem;
     font-family: inherit;
     outline: none;
@@ -1542,38 +1548,37 @@ img {
 
 .rs-footer-form input::placeholder,
 .rs-footer-form textarea::placeholder {
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.4);
 }
 
 .rs-footer-form input:focus,
 .rs-footer-form textarea:focus {
     border-color: #ffd666;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .rs-footer-form textarea {
     resize: vertical;
-    min-height: 100px;
+    min-height: 130px;
 }
 
 .rs-footer-form button {
-    padding: 14px 32px;
-    background: #e09900;
+    padding: 16px 40px;
+    background: #d4920a;
     color: var(--white);
     border: none;
-    border-radius: 3px;
+    border-radius: 4px;
     font-size: 0.95rem;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
     transition: var(--transition);
     align-self: flex-start;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
 }
 
 .rs-footer-form button:hover {
-    background: #cc8a00;
+    background: #b87d08;
     transform: translateY(-1px);
 }
 
@@ -1581,21 +1586,27 @@ img {
 .rs-footer-info {
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    padding-top: 8px;
+    gap: 32px;
+}
+
+.rs-footer-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 40px;
 }
 
 .rs-footer-info-block {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
 }
 
 .rs-footer-icon {
-    width: 44px;
-    height: 44px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1604,64 +1615,78 @@ img {
 
 .rs-footer-icon i {
     color: #f5cb8a;
-    font-size: 1rem;
+    font-size: 0.95rem;
 }
 
-.rs-footer-info-block a,
-.rs-footer-info-block span {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 1rem;
+.rs-footer-info-block div {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
     line-height: 1.6;
+}
+
+.rs-footer-info-block strong {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.rs-footer-info-block a {
+    color: rgba(255, 255, 255, 0.95);
 }
 
 .rs-footer-info-block a:hover {
     color: #ffd666;
 }
 
+/* Social Icons - colored circles like RSphones */
+.rs-footer-socials {
+    display: flex;
+    gap: 14px;
+}
+
+.rs-footer-socials a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.rs-footer-socials a:hover {
+    transform: scale(1.1);
+}
+
+.rs-footer-socials .social-fb {
+    background: #1877f2;
+}
+
+.rs-footer-socials .social-ig {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+.rs-footer-socials .social-wa {
+    background: #25d366;
+}
+
 /* Footer Bottom */
 .rs-footer-bottom {
-    background: #080808;
-    padding: 20px 0;
+    background: #050505;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
 }
 
 .rs-footer-bottom-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-}
-
-.rs-footer-socials {
-    display: flex;
-    gap: 12px;
-}
-
-.rs-footer-socials a {
-    width: 36px;
-    height: 36px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.9rem;
-    transition: var(--transition);
-}
-
-.rs-footer-socials a:hover {
-    background: #e09900;
-    color: var(--white);
-}
-
-.rs-footer-legal {
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.35);
     font-size: 0.8rem;
 }
 
 .rs-footer-credit {
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.35);
     font-size: 0.8rem;
 }
 
@@ -1671,8 +1696,28 @@ img {
 }
 
 .rs-footer-credit a:hover {
-    text-decoration: underline;
     color: #ffd666;
+}
+
+@media (max-width: 768px) {
+    .rs-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .rs-footer-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rs-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .rs-footer-bottom-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
 }
 
 /* Legacy footer (for brand/repair pages) */
@@ -1703,18 +1748,6 @@ img {
 
 .footer-credit a:hover {
     text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-    .rs-footer-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .rs-footer-bottom-inner {
-        flex-direction: column;
-        text-align: center;
-    }
 }
 
 /* ========== WHATSAPP FLOAT ========== */
