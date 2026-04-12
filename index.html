@@ -428,51 +428,59 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <span class="logo-icon">RJ</span>
-                        <div class="logo-text">
-                            <span class="logo-name">Smartphone</span>
-                            <span class="logo-city">Lelystad</span>
+    <footer class="rs-footer">
+        <div class="rs-footer-main">
+            <div class="container">
+                <div class="rs-footer-grid">
+                    <!-- Left: Contact Form -->
+                    <div class="rs-footer-form">
+                        <form id="footerForm" onsubmit="return false;">
+                            <input type="text" placeholder="Naam" required>
+                            <input type="email" placeholder="Email" required>
+                            <textarea placeholder="Typ hier uw bericht" rows="4" required></textarea>
+                            <button type="submit">Verstuur</button>
+                        </form>
+                    </div>
+                    <!-- Right: Contact Info -->
+                    <div class="rs-footer-info">
+                        <div class="rs-footer-info-block">
+                            <div class="rs-footer-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <a href="tel:0684097299">06 8409 7299</a>
+                            </div>
                         </div>
-                    </a>
-                    <p>Technische redders die uw mobiele telefoon en computer redden. Professioneel, snel en betrouwbaar.</p>
-                </div>
-                <div class="footer-links">
-                    <h4>Diensten</h4>
-                    <ul>
-                        <li><a href="#diensten">Scherm Reparatie</a></li>
-                        <li><a href="#diensten">Batterij Vervangen</a></li>
-                        <li><a href="#diensten">Oplaadpoort</a></li>
-                        <li><a href="#diensten">Software & OS</a></li>
-                        <li><a href="#diensten">Gegevensherstel</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>Snelkoppelingen</h4>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#diensten">Diensten</a></li>
-                        <li><a href="#producten">In de Winkel</a></li>
-                        <li><a href="#over-ons">Over Ons</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li><i class="fas fa-map-marker-alt"></i> Weversstraat 2, 8223 AC Lelystad</li>
-                        <li><i class="fas fa-phone"></i> <a href="tel:0684097299">06 8409 7299</a></li>
-                        <li><i class="fas fa-envelope"></i> <a href="mailto:contact@rjsmartphonelelystad.nl">contact@rjsmartphonelelystad.nl</a></li>
-                    </ul>
+                        <div class="rs-footer-info-block">
+                            <div class="rs-footer-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <span>Weversstraat 2</span><br>
+                                <span>8223 AC Lelystad</span>
+                            </div>
+                        </div>
+                        <div class="rs-footer-info-block">
+                            <div class="rs-footer-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <a href="mailto:contact@rjsmartphonelelystad.nl">contact@rjsmartphonelelystad.nl</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 RJ Smartphone Lelystad. Alle rechten voorbehouden.</p>
-                <p class="footer-credit">Gemaakt door <a href="https://techazura.nl" target="_blank" rel="noopener">TechAzura</a></p>
+        </div>
+        <div class="rs-footer-bottom">
+            <div class="container">
+                <div class="rs-footer-bottom-inner">
+                    <div class="rs-footer-socials">
+                        <a href="https://www.facebook.com/marketplace/profile/725721575/?ref=permalink&tab=listings" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/rjsmartphonelelystad/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/31684097299" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="rs-footer-legal">
+                        <span>&copy; 2025 RJ Smartphone Lelystad</span>
+                    </div>
+                    <div class="rs-footer-credit">
+                        Gemaakt door <a href="https://techazura.nl" target="_blank" rel="noopener">TechAzura</a>
+                    </div>
+                </div>
             </div>
         </div>
     </footer>

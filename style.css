@@ -1502,81 +1502,183 @@ img {
     transform: translateY(-3px);
 }
 
-/* ========== FOOTER ========== */
-.footer {
-    background: var(--dark);
-    padding: 60px 0 0;
+/* ========== FOOTER (RSphones style) ========== */
+.rs-footer {
+    width: 100%;
 }
 
-.footer-grid {
+.rs-footer-main {
+    background: linear-gradient(180deg, #e09900 0%, #080808 100%);
+    padding: 80px 0 60px;
+}
+
+.rs-footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
-    gap: 40px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    grid-template-columns: 2fr 3fr;
+    gap: 60px;
+    align-items: start;
 }
 
-.footer-brand .logo {
-    margin-bottom: 16px;
-}
-
-.footer-brand p {
-    color: var(--gray);
-    font-size: 0.9rem;
-    line-height: 1.7;
-}
-
-.footer-links h4,
-.footer-contact h4 {
-    color: var(--white);
-    font-size: 1rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-.footer-links ul {
+/* Contact Form */
+.rs-footer-form form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
 }
 
-.footer-links a {
-    color: var(--gray);
+.rs-footer-form input,
+.rs-footer-form textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 2px solid #f5cb8a;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+}
+
+.rs-footer-form input::placeholder,
+.rs-footer-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.rs-footer-form input:focus,
+.rs-footer-form textarea:focus {
+    border-color: #ffd666;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.rs-footer-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.rs-footer-form button {
+    padding: 14px 32px;
+    background: #e09900;
+    color: var(--white);
+    border: none;
+    border-radius: 3px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: var(--transition);
+    align-self: flex-start;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.rs-footer-form button:hover {
+    background: #cc8a00;
+    transform: translateY(-1px);
+}
+
+/* Contact Info */
+.rs-footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-top: 8px;
+}
+
+.rs-footer-info-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.rs-footer-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rs-footer-icon i {
+    color: #f5cb8a;
+    font-size: 1rem;
+}
+
+.rs-footer-info-block a,
+.rs-footer-info-block span {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.rs-footer-info-block a:hover {
+    color: #ffd666;
+}
+
+/* Footer Bottom */
+.rs-footer-bottom {
+    background: #080808;
+    padding: 20px 0;
+}
+
+.rs-footer-bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.rs-footer-socials {
+    display: flex;
+    gap: 12px;
+}
+
+.rs-footer-socials a {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.6);
     font-size: 0.9rem;
     transition: var(--transition);
 }
 
-.footer-links a:hover {
-    color: var(--primary);
-    padding-left: 4px;
+.rs-footer-socials a:hover {
+    background: #e09900;
+    color: var(--white);
 }
 
-.footer-contact ul {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+.rs-footer-legal {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
 }
 
-.footer-contact li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    color: var(--gray);
-    font-size: 0.9rem;
+.rs-footer-credit {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
 }
 
-.footer-contact li i {
-    color: var(--primary);
-    margin-top: 3px;
-    min-width: 16px;
+.rs-footer-credit a {
+    color: #e09900;
+    font-weight: 600;
 }
 
-.footer-contact a {
-    color: var(--gray);
+.rs-footer-credit a:hover {
+    text-decoration: underline;
+    color: #ffd666;
 }
 
-.footer-contact a:hover {
-    color: var(--primary);
+/* Legacy footer (for brand/repair pages) */
+.footer {
+    background: var(--dark);
+    padding: 60px 0 0;
 }
 
 .footer-bottom {
@@ -1601,6 +1703,18 @@ img {
 
 .footer-credit a:hover {
     text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .rs-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .rs-footer-bottom-inner {
+        flex-direction: column;
+        text-align: center;
+    }
 }
 
 /* ========== WHATSAPP FLOAT ========== */
