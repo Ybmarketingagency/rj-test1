@@ -1448,6 +1448,8 @@ img {
 .rs-location {
     background: var(--white);
     padding-bottom: 0;
+    position: relative;
+    z-index: 2;
 }
 
 .rs-location-grid {
@@ -1457,33 +1459,42 @@ img {
     align-items: start;
 }
 
+.rs-location-info {
+    position: relative;
+}
+
 .rs-location-image {
     width: 100%;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     overflow: hidden;
     margin-bottom: 0;
 }
 
 .rs-location-image img {
     width: 100%;
-    height: 260px;
+    height: 280px;
     object-fit: cover;
     display: block;
+}
+
+/* Card that overlaps into the footer */
+.rs-location-card {
+    background: var(--white);
+    border: 1px solid var(--light-3);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 0 28px 28px;
+    position: relative;
+    z-index: 3;
+    margin-bottom: -60px; /* Overlaps into footer */
 }
 
 .rs-location-address {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    padding: 20px 24px;
-    background: var(--white);
-    border: 1px solid var(--light-3);
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-    margin-top: -8px;
-    margin-bottom: 20px;
-    position: relative;
-    z-index: 1;
-    box-shadow: var(--shadow-sm);
+    padding: 20px 0;
+    border-bottom: 1px solid var(--light-3);
 }
 
 .rs-location-address-icon {
@@ -1626,7 +1637,7 @@ img {
 
 .rs-footer-main {
     background: linear-gradient(180deg, #e09900 0%, #1a1a1a 60%, #080808 100%);
-    padding: 80px 0 60px;
+    padding: 100px 0 60px;
 }
 
 .rs-footer-grid {
