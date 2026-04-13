@@ -9,7 +9,7 @@
     --primary: #f59e0b;
     --primary-dark: #d97706;
     --primary-light: #fbbf24;
-    --dark: #2B2D2F;
+    --dark: #1a1a1a;
     --dark-2: #1e293b;
     --dark-3: #334155;
     --gray: #64748b;
@@ -425,7 +425,7 @@ img {
     display: flex;
     align-items: center;
     overflow: hidden;
-    background: linear-gradient(135deg, #2B2D2F 0%, #1e293b 50%, #2B2D2F 100%);
+    background: linear-gradient(135deg, #1a1a1a 0%, #1e293b 50%, #1a1a1a 100%);
 }
 
 .hero-bg {
@@ -539,7 +539,7 @@ img {
 .phone-mockup {
     width: 220px;
     height: 440px;
-    background: linear-gradient(180deg, #1e293b, #2B2D2F);
+    background: linear-gradient(180deg, #1e293b, #1a1a1a);
     border-radius: 36px;
     border: 3px solid rgba(255,255,255,0.1);
     display: flex;
@@ -2143,7 +2143,7 @@ img {
 
 /* ========== BRAND PAGES ========== */
 .brand-hero {
-    background: linear-gradient(135deg, #2B2D2F 0%, #1e293b 100%);
+    background: linear-gradient(135deg, #1a1a1a 0%, #1e293b 100%);
     padding: 160px 0 60px;
     text-align: center;
 }
