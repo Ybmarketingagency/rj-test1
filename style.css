@@ -678,6 +678,13 @@ img {
     letter-spacing: -0.5px;
 }
 
+.gradient-title {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
 .section-header p {
     color: var(--gray);
     font-size: 1.05rem;
@@ -1085,13 +1092,8 @@ img {
     background: var(--dark);
 }
 
-.werkwijze .section-badge {
-    background: rgba(245, 158, 11, 0.15);
-    color: var(--primary);
-}
-
-.werkwijze .section-header h2 {
-    color: var(--white);
+.werkwijze .section-header h2.gradient-title {
+    -webkit-text-fill-color: transparent;
 }
 
 .werkwijze .section-header p {
