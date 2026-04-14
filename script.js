@@ -151,6 +151,9 @@ function animateCounters() {
     countersAnimated = true;
 }
 
+// Fallback: start counters after 2s if observer didn't trigger
+setTimeout(() => { animateCounters(); }, 2000);
+
 // ========== SCROLL ANIMATIONS ==========
 const observerOptions = {
     threshold: 0.05,
