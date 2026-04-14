@@ -125,14 +125,17 @@ let countersAnimated = false;
 
 function animateCounters() {
     if (countersAnimated) return;
+    countersAnimated = true;
 
     counters.forEach(counter => {
         const target = parseInt(counter.getAttribute('data-target'));
         const duration = 2000;
-        const start = performance.now();
+        const startTime = performance.now();
+
+        counter.textContent = '0';
 
         function update(currentTime) {
-            const elapsed = currentTime - start;
+            const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
 
@@ -147,8 +150,6 @@ function animateCounters() {
 
         requestAnimationFrame(update);
     });
-
-    countersAnimated = true;
 }
 
 // Fallback: start counters after 2s if observer didn't trigger
