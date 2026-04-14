@@ -275,8 +275,9 @@ img {
 
 /* Bottom Row */
 .nav-bottom {
-    background: var(--dark-2);
+    background: var(--white);
     border-bottom: 3px solid var(--primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
 .nav-links {
@@ -290,7 +291,7 @@ img {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: rgba(255,255,255,0.85);
+    color: var(--dark);
     font-size: 0.85rem;
     font-weight: 600;
     padding: 12px 18px;
@@ -306,8 +307,8 @@ img {
 
 .nav-links > li > a:hover,
 .nav-links > li > a.active {
-    background: rgba(245, 158, 11, 0.15);
-    color: var(--primary);
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--primary-dark);
 }
 
 /* ========== DROPDOWN ========== */
@@ -338,8 +339,8 @@ img {
     top: 100%;
     left: 0;
     min-width: 210px;
-    background: var(--dark);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: var(--white);
+    border: 1px solid var(--light-3);
     border-top: 3px solid var(--primary);
     border-radius: 0 0 var(--radius) var(--radius);
     padding: 8px 0;
@@ -363,7 +364,7 @@ img {
     align-items: center;
     gap: 10px;
     padding: 10px 20px;
-    color: rgba(255,255,255,0.8);
+    color: var(--dark);
     font-size: 0.9rem;
     border-radius: 0;
     transition: var(--transition);
@@ -371,8 +372,8 @@ img {
 }
 
 .dropdown-menu li a:hover {
-    background: rgba(245, 158, 11, 0.15);
-    color: var(--primary);
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--primary-dark);
 }
 
 .dropdown-menu li a i,
