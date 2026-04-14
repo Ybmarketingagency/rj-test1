@@ -2556,8 +2556,16 @@ img {
     }
 
     .hero-visual {
-        display: none;
+        display: flex;
+        justify-content: center;
     }
+
+    .phone-mockup {
+        width: 160px;
+        height: 320px;
+    }
+
+    .floating-card { display: none; }
 
     .hero h1 {
         font-size: 2.8rem;
@@ -2586,12 +2594,15 @@ img {
 }
 
 @media (max-width: 768px) {
+    /* Nav: hide bottom bar, show hamburger */
     .nav-bottom {
         display: none;
     }
 
     .nav-bottom.active {
         display: block;
+        background: var(--white);
+        border-bottom: 3px solid var(--primary);
     }
 
     .nav-bottom.active .nav-links {
@@ -2603,7 +2614,8 @@ img {
     .nav-bottom.active .nav-links > li > a {
         justify-content: flex-start;
         padding: 14px 20px;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
+        border-bottom: 1px solid var(--light-3);
+        color: var(--dark);
     }
 
     .nav-search {
@@ -2612,9 +2624,14 @@ img {
 
     .nav-actions .btn span { display: none; }
 
+    .mobile-toggle {
+        display: flex;
+    }
+
+    /* Dropdown in mobile */
     .dropdown-menu {
         position: static;
-        background: rgba(255,255,255,0.05);
+        background: var(--light);
         border: none;
         border-top: none;
         box-shadow: none;
@@ -2631,21 +2648,41 @@ img {
         max-height: 300px;
     }
 
+    .dropdown-menu li a {
+        color: var(--dark);
+    }
+
     @keyframes slideDown {
         from { opacity: 0; transform: translateY(-10px); }
         to { opacity: 1; transform: translateY(0); }
     }
 
-    .mobile-toggle {
-        display: flex;
-    }
-
+    /* Hero: smaller phone, smaller text */
     .hero h1 {
         font-size: 2.2rem;
     }
 
     .hero-content {
-        padding: 100px 24px 60px;
+        padding: 130px 24px 60px;
+    }
+
+    .hero-visual {
+        min-height: 240px;
+    }
+
+    .phone-mockup {
+        width: 130px;
+        height: 260px;
+        border-radius: 28px;
+    }
+
+    .phone-icon-img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .phone-screen span {
+        font-size: 0.7rem;
     }
 
     .section {
