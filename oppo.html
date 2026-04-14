@@ -4,207 +4,362 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OPPO Reparatie - RJ Smartphone Lelystad</title>
-    <meta name="description" content="OPPO reparatie bij RJ Smartphone Lelystad. Schermreparatie, batterij vervangen en meer voor alle OPPO modellen.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/png" href="https://i.imgur.com/ce022dA.png">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Stepper */
+        .stepper-section {
+            padding: 140px 0 40px;
+            background: var(--white);
+        }
+        .stepper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            max-width: 600px;
+            margin: 0 auto 48px;
+            padding: 24px 32px;
+            background: var(--light);
+            border-radius: 16px;
+        }
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            position: relative;
+        }
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            background: #e2e8f0;
+            color: #94a3b8;
+            transition: 0.3s ease;
+        }
+        .step-item.active .step-circle {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .step-item.done .step-circle {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .step-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #94a3b8;
+            text-align: center;
+        }
+        .step-item.active .step-label,
+        .step-item.done .step-label {
+            color: var(--dark);
+        }
+        .step-line {
+            flex: 1;
+            height: 3px;
+            background: #e2e8f0;
+            margin: 0 -8px;
+            margin-bottom: 28px;
+        }
+        .step-line.done {
+            background: var(--primary);
+        }
+
+        /* Brand Tabs */
+        .brand-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .brand-tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 2px solid var(--light-3);
+            background: var(--white);
+            color: var(--dark);
+            transition: 0.3s ease;
+            font-family: inherit;
+        }
+        .brand-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+        .brand-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+        .brand-tab i, .brand-tab .brand-letter {
+            font-size: 1.1rem;
+        }
+
+        /* Section title */
+        .pick-title {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .pick-title h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--dark);
+        }
+        .pick-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+        }
+
+        /* Models Grid - reuse existing .models-grid */
+        .brand-panel {
+            display: none;
+        }
+        .brand-panel.active {
+            display: block;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .back-link:hover {
+            color: var(--primary-dark);
+        }
+
+        @media (max-width: 768px) {
+            .stepper-section { padding: 120px 0 24px; }
+            .stepper { padding: 16px; gap: 0; }
+            .step-circle { width: 36px; height: 36px; font-size: 0.85rem; }
+            .step-label { font-size: 0.7rem; }
+            .brand-tabs { gap: 8px; }
+            .brand-tab { padding: 10px 20px; font-size: 0.85rem; }
+            .pick-title h2 { font-size: 1.5rem; }
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar scrolled" id="navbar">
-        <div class="nav-top">
-            <div class="container nav-top-inner">
-                <a href="index.html" class="logo"><img src="https://i.imgur.com/wCDJBuz.png" alt="RJ Smartphone Lelystad" class="logo-img"></a>
-                <div class="nav-search">
-                    <div class="search-wrapper" id="searchWrapper">
-                        <form class="search-inline" onsubmit="return false;">
-                            <input type="text" id="searchInput" placeholder="Zoek op merk, model, dienst..." autocomplete="off">
-                            <button type="button" class="search-inline-btn"><i class="fas fa-search"></i></button>
-                        </form>
-                        <div class="search-results" id="searchResults"></div>
-                    </div>
-                </div>
-                <div class="nav-actions">
-                    <a href="https://wa.me/31684097299" class="btn btn-whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-                    <a href="tel:0684097299" class="btn btn-primary"><i class="fas fa-phone"></i> Bel Ons</a>
-                </div>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Menu openen"><span></span><span></span><span></span></button>
-            </div>
-        </div>
-        <div class="nav-bottom">
-            <div class="container">
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html#home"><i class="fas fa-home"></i> Home</a></li>
-                    <li class="dropdown"><a href="#" class="dropdown-toggle"><i class="fas fa-wrench"></i> Reparaties <i class="fas fa-chevron-down dropdown-arrow"></i></a><ul class="dropdown-menu"><li><a href="apple.html"><i class="fab fa-apple"></i> Apple / iPhone</a></li><li><a href="samsung.html"><span class="brand-letter">S</span> Samsung</a></li><li><a href="google-pixel.html"><i class="fab fa-google"></i> Google Pixel</a></li><li><a href="oppo.html"><span class="brand-letter">O</span> OPPO</a></li></ul></li>
-                    <li><a href="index.html#diensten"><i class="fas fa-cogs"></i> Diensten</a></li>
-                    <li><a href="index.html#producten"><i class="fas fa-shopping-bag"></i> Te Koop</a></li>
-                    <li><a href="index.html#werkwijze"><i class="fas fa-list-ol"></i> Werkwijze</a></li>
-                    <li><a href="index.html#over-ons"><i class="fas fa-users"></i> Over Ons</a></li>
-                    <li><a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a></li>
-                </ul>
-            </div>
-        </div>
+        <div class="nav-top"><div class="container nav-top-inner"><a href="index.html" class="logo"><img src="https://i.imgur.com/wCDJBuz.png" alt="RJ Smartphone Lelystad" class="logo-img"></a><div class="nav-search"><div class="search-wrapper" id="searchWrapper"><form class="search-inline" onsubmit="return false;"><input type="text" id="searchInput" placeholder="Zoek op merk, model, dienst..." autocomplete="off"><button type="button" class="search-inline-btn"><i class="fas fa-search"></i></button></form><div class="search-results" id="searchResults"></div></div></div><div class="nav-actions"><a href="https://wa.me/31684097299" class="btn btn-whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> <span class="btn-text">WhatsApp</span></a><a href="tel:0684097299" class="btn btn-primary"><i class="fas fa-phone"></i> <span class="btn-text">Bel Ons</span></a></div><button class="mobile-toggle" id="mobileToggle" aria-label="Menu openen"><span></span><span></span><span></span></button></div></div>
+        <div class="nav-bottom"><div class="container"><ul class="nav-links" id="navLinks"><li><a href="index.html#home"><i class="fas fa-home"></i> Home</a></li><li class="dropdown"><a href="#" class="dropdown-toggle"><i class="fas fa-wrench"></i> Reparaties <i class="fas fa-chevron-down dropdown-arrow"></i></a><ul class="dropdown-menu"><li><a href="apple.html"><i class="fab fa-apple"></i> Apple / iPhone</a></li><li><a href="samsung.html"><span class="brand-letter">S</span> Samsung</a></li><li><a href="google-pixel.html"><i class="fab fa-google"></i> Google Pixel</a></li><li><a href="oppo.html"><span class="brand-letter">O</span> OPPO</a></li></ul></li><li><a href="index.html#diensten"><i class="fas fa-cogs"></i> Diensten</a></li><li><a href="index.html#producten"><i class="fas fa-shopping-bag"></i> Te Koop</a></li><li><a href="index.html#werkwijze"><i class="fas fa-list-ol"></i> Werkwijze</a></li><li><a href="index.html#over-ons"><i class="fas fa-users"></i> Over Ons</a></li><li><a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a></li></ul></div></div>
     </nav>
 
-    <section class="brand-hero">
+    <section class="stepper-section">
         <div class="container">
-            <div class="brand-logo-big"><span style="font-weight:900;font-size:3rem;">OPPO</span></div>
-            <h1>OPPO Reparatie</h1>
-            <p>Professionele reparatie voor alle OPPO modellen. Find X, Reno en A-serie.</p>
-        </div>
-    </section>
+            <a href="index.html" class="back-link"><i class="fas fa-chevron-left"></i> Terug</a>
 
-    <section class="models-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Modellen</span>
-                <h2>Selecteer uw OPPO model</h2>
-                <p>Wij repareren alle OPPO smartphones.</p>
-            </div>
-            <div class="models-grid">
-                <a href="reparatie/oppo-find-x9-pro.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Find X9 Pro"></div>
-                    <div class="model-info"><h3>Find X9 Pro</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-find-x9.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Find X9"></div>
-                    <div class="model-info"><h3>Find X9</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-find-x8-pro.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Find X8 Pro"></div>
-                    <div class="model-info"><h3>Find X8 Pro</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-find-x8.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Find X8"></div>
-                    <div class="model-info"><h3>Find X8</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-find-x7-ultra.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7-ultra.jpg" alt="Find X7 Ultra"></div>
-                    <div class="model-info"><h3>Find X7 Ultra</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-find-x7.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Find X7"></div>
-                    <div class="model-info"><h3>Find X7</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-find-x6-pro.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x6-pro.jpg" alt="Find X6 Pro"></div>
-                    <div class="model-info"><h3>Find X6 Pro</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-find-x6.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x6.jpg" alt="Find X6"></div>
-                    <div class="model-info"><h3>Find X6</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-find-x5-pro.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x5-pro.jpg" alt="Find X5 Pro"></div>
-                    <div class="model-info"><h3>Find X5 Pro</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-find-x5.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x5.jpg" alt="Find X5"></div>
-                    <div class="model-info"><h3>Find X5</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-reno-15-pro-max.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Reno 15 Pro Max"></div>
-                    <div class="model-info"><h3>Reno 15 Pro Max</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-reno-15-pro.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Reno 15 Pro"></div>
-                    <div class="model-info"><h3>Reno 15 Pro</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-reno-15.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Reno 15"></div>
-                    <div class="model-info"><h3>Reno 15</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-reno-14-pro.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Reno 14 Pro"></div>
-                    <div class="model-info"><h3>Reno 14 Pro</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-reno-14.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Reno 14"></div>
-                    <div class="model-info"><h3>Reno 14</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-reno-13-pro.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Reno 13 Pro"></div>
-                    <div class="model-info"><h3>Reno 13 Pro</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-reno-13.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg" alt="Reno 13"></div>
-                    <div class="model-info"><h3>Reno 13</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-reno-12-pro.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x6-pro.jpg" alt="Reno 12 Pro"></div>
-                    <div class="model-info"><h3>Reno 12 Pro</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-                <a href="reparatie/oppo-reno-12.html" class="model-card">
-                    <div class="model-img"><img src="https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x6.jpg" alt="Reno 12"></div>
-                    <div class="model-info"><h3>Reno 12</h3><div class="model-repairs"><span class="repair-tag">Scherm</span><span class="repair-tag">Batterij</span><span class="repair-tag">Oplaadpoort</span><span class="repair-tag">Achterkant</span></div></div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="brand-cta">
-        <div class="container">
-            <h2>Uw OPPO model niet gevonden?</h2>
-            <p>Neem contact op en wij helpen u graag met uw specifieke model.</p>
-            <a href="https://wa.me/31684097299" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Ons</a>
-            <a href="tel:0684097299" class="btn btn-primary btn-lg"><i class="fas fa-phone"></i> Bel Ons</a>
-        </div>
-    </section>
-
-        <footer class="rs-footer">
-        <div class="rs-footer-main">
-            <div class="container">
-                <div class="rs-footer-grid">
-                    <div class="rs-footer-form">
-                        <form onsubmit="return false;">
-                            <div class="rs-form-row">
-                                <input type="text" placeholder="Naam" required>
-                                <input type="email" placeholder="Email" required>
-                            </div>
-                            <textarea placeholder="Typ hier uw bericht" rows="5" required></textarea>
-                            <button type="submit">Verstuur</button>
-                        </form>
-                    </div>
-                    <div class="rs-footer-info">
-                        <div class="rs-footer-info-grid">
-                            <div class="rs-footer-info-block">
-                                <div class="rs-footer-icon"><i class="fas fa-mobile-alt"></i></div>
-                                <div><a href="tel:0684097299"><strong>06 8409 7299</strong></a></div>
-                            </div>
-                            <div class="rs-footer-info-block">
-                                <div class="rs-footer-icon"><i class="fas fa-map-marker-alt"></i></div>
-                                <div><strong>Weversstraat 2</strong><br><span>8223 AC Lelystad</span></div>
-                            </div>
-                            <div class="rs-footer-info-block">
-                                <div class="rs-footer-icon"><i class="fas fa-envelope"></i></div>
-                                <div><a href="mailto:contact@rjsmartphonelelystad.nl"><strong>contact@rjsmartphonelelystad.nl</strong></a></div>
-                            </div>
-                            <div class="rs-footer-info-block">
-                                <div class="rs-footer-icon"><i class="fas fa-clock"></i></div>
-                                <div><strong>Ma:</strong> 10:00 - 18:00<br><strong>Di-Za:</strong> 09:00 - 18:00</div>
-                            </div>
-                        </div>
-                        <div class="rs-footer-socials">
-                            <a href="https://www.facebook.com/marketplace/profile/725721575/?ref=permalink&tab=listings" class="social-fb" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
-                            <a href="https://www.instagram.com/rjsmartphonelelystad/" class="social-ig" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
-                            <a href="https://wa.me/31684097299" class="social-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
-                        </div>
-                    </div>
+            <!-- Stepper -->
+            <div class="stepper">
+                <div class="step-item active" id="step1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Selecteer apparaat</div>
+                </div>
+                <div class="step-line" id="line1"></div>
+                <div class="step-item" id="step2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Selecteer reparatie</div>
+                </div>
+                <div class="step-line" id="line2"></div>
+                <div class="step-item" id="step3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Afronden</div>
                 </div>
             </div>
-        </div>
-        <div class="rs-footer-bottom">
-            <div class="container">
-                <div class="rs-footer-bottom-inner">
-                    <span>&copy; 2025 RJ Smartphone Lelystad</span>
-                    <span class="rs-footer-credit">Gemaakt door <a href="https://techazura.nl" target="_blank" rel="noopener">TechAzura</a></span>
-                </div>
+
+            <!-- Brand Tabs -->
+            <div class="brand-tabs">
+                <button class="brand-tab" data-brand="apple"><i class="fab fa-apple"></i> iPhone</button>
+                <button class="brand-tab" data-brand="samsung"><span class="brand-letter">S</span> Samsung</button>
+                <button class="brand-tab" data-brand="google"><i class="fab fa-google"></i> Google</button>
+                <button class="brand-tab active" data-brand="oppo"><span class="brand-letter">O</span> Oppo</button>
             </div>
+
+            <!-- Pick Title -->
+            <div class="pick-title">
+                <h2 id="pickTitle">Kies je iPhone model</h2>
+            </div>
+            <p class="pick-subtitle" id="pickSubtitle">Selecteer jouw toestel om de reparatieprijzen te bekijken</p>
+
+            <!-- Apple Models -->
+            <div class="brand-panel" id="panel-apple">
+                <div class="models-grid" id="grid-apple"></div>
+            </div>
+
+            <!-- Samsung Models -->
+            <div class="brand-panel" id="panel-samsung">
+                <div class="models-grid" id="grid-samsung"></div>
+            </div>
+
+            <!-- Google Models -->
+            <div class="brand-panel" id="panel-google">
+                <div class="models-grid" id="grid-google"></div>
+            </div>
+
+            <!-- Oppo Models -->
+            <div class="brand-panel active" id="panel-oppo">
+                <div class="models-grid" id="grid-oppo"></div>
+            </div>
+
         </div>
+    </section>
+
+    <footer class="rs-footer">
+        <div class="rs-footer-main"><div class="container"><div class="rs-footer-grid"><div class="rs-footer-form"><form onsubmit="return false;"><div class="rs-form-row"><input type="text" placeholder="Naam" required><input type="email" placeholder="Email" required></div><textarea placeholder="Typ hier uw bericht" rows="5" required></textarea><button type="submit">Verstuur</button></form></div><div class="rs-footer-info"><div class="rs-footer-info-grid"><div class="rs-footer-info-block"><div class="rs-footer-icon"><i class="fas fa-mobile-alt"></i></div><div><a href="tel:0684097299"><strong>06 8409 7299</strong></a></div></div><div class="rs-footer-info-block"><div class="rs-footer-icon"><i class="fas fa-map-marker-alt"></i></div><div><strong>Weversstraat 2</strong><br><span>8223 AC Lelystad</span></div></div><div class="rs-footer-info-block"><div class="rs-footer-icon"><i class="fas fa-envelope"></i></div><div><a href="mailto:contact@rjsmartphonelelystad.nl"><strong>contact@rjsmartphonelelystad.nl</strong></a></div></div><div class="rs-footer-info-block"><div class="rs-footer-icon"><i class="fas fa-clock"></i></div><div><strong>Ma:</strong> 10:00 - 18:00<br><strong>Di-Za:</strong> 09:00 - 18:00</div></div></div><div class="rs-footer-socials"><a href="https://www.facebook.com/marketplace/profile/725721575/?ref=permalink&tab=listings" class="social-fb" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a><a href="https://www.instagram.com/rjsmartphonelelystad/" class="social-ig" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a><a href="https://wa.me/31684097299" class="social-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a></div></div></div></div></div>
+        <div class="rs-footer-bottom"><div class="container"><div class="rs-footer-bottom-inner"><span>&copy; 2025 RJ Smartphone Lelystad</span><span class="rs-footer-credit">Gemaakt door <a href="https://techazura.nl" target="_blank" rel="noopener">TechAzura</a></span></div></div></div>
     </footer>
-    <a href="https://wa.me/31684097299" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat via WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/31684097299" class="whatsapp-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+
     <script src="script.js"></script>
+    <script src="amersfone-models.json" type="application/json" id="modelsData"></script>
+    <script>
+    // Models data (loaded inline to avoid CORS)
+    const modelsData = {
+        apple: [
+            { model: "iPhone 16 Pro Max", image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg", slug: "apple-iphone-16-pro-max" },
+            { model: "iPhone 16 Pro", image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro.jpg", slug: "apple-iphone-16-pro" },
+            { model: "iPhone 16 Plus", image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-plus.jpg", slug: "apple-iphone-16-plus" },
+            { model: "iPhone 16", image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg", slug: "apple-iphone-16" },
+            { model: "iPhone 15 Pro Max", image: "https://i.imgur.com/uys2Xm1.jpg", slug: "apple-iphone-15-pro-max" },
+            { model: "iPhone 15 Pro", image: "https://i.imgur.com/uys2Xm1.jpg", slug: "apple-iphone-15-pro" },
+            { model: "iPhone 15 Plus", image: "https://i.imgur.com/qnlQAwg.jpg", slug: "apple-iphone-15-plus" },
+            { model: "iPhone 15", image: "https://i.imgur.com/GMC1DiM.jpg", slug: "apple-iphone-15" },
+            { model: "iPhone 14 Pro Max", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-14-pro-max-zwart-thumb_12.jpg", slug: "apple-iphone-14-pro-max" },
+            { model: "iPhone 14 Pro", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-14-pro-max-zwart-thumb_12.jpg", slug: "apple-iphone-14-pro" },
+            { model: "iPhone 14 Plus", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-14-plus-zwart-thumbnail_1_1_4.jpg", slug: "apple-iphone-14-plus" },
+            { model: "iPhone 14", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-14-zwart-thumbnail_4_2.jpg", slug: "apple-iphone-14" },
+            { model: "iPhone 13 Pro Max", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-13-pro-zwart-thumbnail_1_2_1_1.jpg", slug: "apple-iphone-13-pro-max" },
+            { model: "iPhone 13 Pro", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-13-pro-zwart-thumbnail_1_9_1.jpg", slug: "apple-iphone-13-pro" },
+            { model: "iPhone 13", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-13-zwart-thumbnail_1.jpg", slug: "apple-iphone-13" },
+            { model: "iPhone 13 Mini", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-13-mini-zwart-thumbnail_3_2.jpg", slug: "apple-iphone-13-mini" },
+            { model: "iPhone 12 Pro Max", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-12-pro-zwart-thumbnail_3.jpg", slug: "apple-iphone-12-pro-max" },
+            { model: "iPhone 12 Pro", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-12-pro-zwart-thumbnail_1.jpg", slug: "apple-iphone-12-pro" },
+            { model: "iPhone 12", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-12-zwart-thumbnail_3_1.jpg", slug: "apple-iphone-12" },
+            { model: "iPhone 12 Mini", image: "https://www.forza-refurbished.nl/media/catalog/product/cache/9ba303bd5937bdef953006c58868d903/r/e/refurbished-iphone-12-mini-zwart-thumbnail_2.jpg", slug: "apple-iphone-12-mini" },
+            { model: "iPhone 11 Pro Max", image: "https://i.imgur.com/CGm4ETl.jpg", slug: "apple-iphone-11-pro-max" },
+            { model: "iPhone 11 Pro", image: "https://i.imgur.com/qTDA8Fl.jpg", slug: "apple-iphone-11-pro" },
+            { model: "iPhone 11", image: "https://i.imgur.com/DjciTBC.jpg", slug: "apple-iphone-11" },
+            { model: "iPhone SE 2022", image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-se-2022.jpg", slug: "apple-iphone-se-2022" },
+            { model: "iPhone SE 2020", image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-se-2020.jpg", slug: "apple-iphone-se-2020" },
+            { model: "iPhone XS Max", image: "https://amersfone.nl/wp-content/uploads/2019/04/58375669_381277809146157_7206243163139211264_n-2-193x300.jpg", slug: "apple-iphone-xs-max" },
+            { model: "iPhone XS", image: "https://amersfone.nl/wp-content/uploads/2019/04/58375669_381277809146157_7206243163139211264_n-2-193x300.jpg", slug: "apple-iphone-xs" },
+            { model: "iPhone XR", image: "https://amersfone.nl/wp-content/uploads/2019/01/iPhone-X-Reparatie-Eindhoven-200x300.png", slug: "apple-iphone-xr" },
+            { model: "iPhone X", image: "https://amersfone.nl/wp-content/uploads/2019/04/58375669_381277809146157_7206243163139211264_n-2-193x300.jpg", slug: "apple-iphone-x" },
+            { model: "iPhone 8 Plus", image: "https://amersfone.nl/wp-content/uploads/2019/01/iPhone-8-Plus-Reparatie-Eindhoven-200x300.png", slug: "apple-iphone-8-plus" },
+            { model: "iPhone 8", image: "https://amersfone.nl/wp-content/uploads/2019/01/iPhone-8-Plus-Reparatie-Eindhoven-200x300.png", slug: "apple-iphone-8" },
+        ],
+        samsung: [
+            { model: "Galaxy S25 Ultra", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-sm-s938.jpg", slug: "samsung-galaxy-s25-ultra" },
+            { model: "Galaxy S25+", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-sm-s936.jpg", slug: "samsung-galaxy-s25-plus" },
+            { model: "Galaxy S25", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-sm-s931.jpg", slug: "samsung-galaxy-s25" },
+            { model: "Galaxy S24 Ultra", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g-sm-s928-stylus.jpg", slug: "samsung-galaxy-s24-ultra" },
+            { model: "Galaxy S24+", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-plus-5g-sm-s926.jpg", slug: "samsung-galaxy-s24-plus" },
+            { model: "Galaxy S24", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-5g-sm-s921.jpg", slug: "samsung-galaxy-s24" },
+            { model: "Galaxy S23 Ultra", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-ultra-5g.jpg", slug: "samsung-galaxy-s23-ultra" },
+            { model: "Galaxy S23", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-5g.jpg", slug: "samsung-galaxy-s23" },
+            { model: "Galaxy S22 Ultra", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s22-ultra-5g.jpg", slug: "samsung-galaxy-s22-ultra" },
+            { model: "Galaxy S22", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s22-5g.jpg", slug: "samsung-galaxy-s22" },
+            { model: "Galaxy S21 Ultra", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s21-ultra-5g-.jpg", slug: "samsung-galaxy-s21-ultra" },
+            { model: "Galaxy S21", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s21-5g-r.jpg", slug: "samsung-galaxy-s21" },
+            { model: "Galaxy A55", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a55.jpg", slug: "samsung-galaxy-a55" },
+            { model: "Galaxy A54", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a54.jpg", slug: "samsung-galaxy-a54" },
+            { model: "Galaxy A53", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a53-5g-.jpg", slug: "samsung-galaxy-a53" },
+            { model: "Galaxy Z Flip 6", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip6.jpg", slug: "samsung-galaxy-z-flip-6" },
+            { model: "Galaxy Z Fold 6", image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold6.jpg", slug: "samsung-galaxy-z-fold-6" },
+        ],
+        google: [
+            { model: "Pixel 9 Pro XL", image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-xl-.jpg", slug: "google-pixel-9-pro-xl" },
+            { model: "Pixel 9 Pro", image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-.jpg", slug: "google-pixel-9-pro" },
+            { model: "Pixel 9", image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-.jpg", slug: "google-pixel-9" },
+            { model: "Pixel 8 Pro", image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg", slug: "google-pixel-8-pro" },
+            { model: "Pixel 8", image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8.jpg", slug: "google-pixel-8" },
+            { model: "Pixel 7 Pro", image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel7-pro.jpg", slug: "google-pixel-7-pro" },
+            { model: "Pixel 7", image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel7.jpg", slug: "google-pixel-7" },
+            { model: "Pixel 6 Pro", image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-6-pro.jpg", slug: "google-pixel-6-pro" },
+            { model: "Pixel 6", image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-6.jpg", slug: "google-pixel-6" },
+        ],
+        oppo: [
+            { model: "Find X8 Pro", image: "https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg", slug: "oppo-find-x8-pro" },
+            { model: "Find X8", image: "https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg", slug: "oppo-find-x8" },
+            { model: "Find X7 Ultra", image: "https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7-ultra.jpg", slug: "oppo-find-x7-ultra" },
+            { model: "Find X7", image: "https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7.jpg", slug: "oppo-find-x7" },
+            { model: "Reno 12 Pro", image: "https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x6-pro.jpg", slug: "oppo-reno-12-pro" },
+            { model: "Reno 12", image: "https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x6.jpg", slug: "oppo-reno-12" },
+        ]
+    };
+
+    const brandNames = { apple: 'iPhone', samsung: 'Samsung', google: 'Google Pixel', oppo: 'OPPO' };
+
+    // Render models for each brand
+    function renderModels(brand) {
+        const grid = document.getElementById('grid-' + brand);
+        if (!grid || grid.children.length > 0) return;
+
+        const models = modelsData[brand] || [];
+        grid.innerHTML = models.map(m => `
+            <a href="reparatie/${m.slug}.html" class="model-card">
+                <div class="model-img"><img src="${m.image}" alt="${m.model}" loading="lazy"></div>
+                <div class="model-info">
+                    <h3>${m.model}</h3>
+                    <div class="model-repairs">
+                        <span class="repair-tag">Scherm</span>
+                        <span class="repair-tag">Batterij</span>
+                        <span class="repair-tag">Oplaadpoort</span>
+                    </div>
+                </div>
+            </a>
+        `).join('');
+    }
+
+    // Init: render apple by default
+    renderModels('oppo');
+
+    // Brand tab switching
+    document.querySelectorAll('.brand-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const brand = tab.dataset.brand;
+
+            // Update active tab
+            document.querySelectorAll('.brand-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            // Show correct panel
+            document.querySelectorAll('.brand-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + brand).classList.add('active');
+
+            // Update title
+            document.getElementById('pickTitle').textContent = 'Kies je ' + brandNames[brand] + ' model';
+
+            // Render models if not yet done
+            renderModels(brand);
+        });
+    });
+    </script>
 </body>
 </html>
