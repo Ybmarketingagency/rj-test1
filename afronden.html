@@ -22,22 +22,88 @@
             <a href="javascript:history.back()" style="display:inline-flex;align-items:center;gap:6px;color:#64748b;font-size:0.9rem;font-weight:500;margin-bottom:20px;text-decoration:none;"><i class="fas fa-chevron-left"></i> Terug</a>
 
             <!-- Stepper: all 3 done -->
-            <div style="display:flex;align-items:center;justify-content:center;gap:0;max-width:600px;margin:0 auto 48px;padding:24px 32px;background:#f8fafc;border-radius:16px;">
-                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;">
-                    <div style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#f59e0b;color:#fff;"><i class="fas fa-check" style="font-size:0.85rem;"></i></div>
-                    <div style="font-size:0.8rem;font-weight:600;color:#1a1a1a;">Selecteer apparaat</div>
+            <div class="a-stepper">
+                <div class="a-step">
+                    <div class="a-step-circle"><i class="fas fa-check"></i></div>
+                    <div class="a-step-label">Selecteer apparaat</div>
                 </div>
-                <div style="flex:1;height:3px;background:#f59e0b;margin:0 -8px;margin-bottom:28px;"></div>
-                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;">
-                    <div style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#f59e0b;color:#fff;"><i class="fas fa-check" style="font-size:0.85rem;"></i></div>
-                    <div style="font-size:0.8rem;font-weight:600;color:#1a1a1a;">Selecteer reparatie</div>
+                <div class="a-step-line"></div>
+                <div class="a-step">
+                    <div class="a-step-circle"><i class="fas fa-check"></i></div>
+                    <div class="a-step-label">Selecteer reparatie</div>
                 </div>
-                <div style="flex:1;height:3px;background:#f59e0b;margin:0 -8px;margin-bottom:28px;"></div>
-                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;">
-                    <div style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#f59e0b;color:#fff;">3</div>
-                    <div style="font-size:0.8rem;font-weight:600;color:#1a1a1a;">Afronden</div>
+                <div class="a-step-line"></div>
+                <div class="a-step">
+                    <div class="a-step-circle">3</div>
+                    <div class="a-step-label">Afronden</div>
                 </div>
             </div>
+            <style>
+                .a-stepper {
+                    display: grid;
+                    grid-template-columns: 44px 1fr 44px 1fr 44px;
+                    align-items: center;
+                    max-width: 600px;
+                    margin: 0 auto 48px;
+                    padding: 24px 32px;
+                    background: #f8fafc;
+                    border-radius: 16px;
+                    position: relative;
+                }
+                .a-step {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 8px;
+                    position: relative;
+                }
+                .a-step-circle {
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 800;
+                    background: #f59e0b;
+                    color: #fff;
+                    flex-shrink: 0;
+                }
+                .a-step-circle i { font-size: 0.85rem; }
+                .a-step-label {
+                    position: absolute;
+                    top: 54px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    color: #1a1a1a;
+                    white-space: nowrap;
+                }
+                .a-step-line {
+                    height: 3px;
+                    background: #f59e0b;
+                    width: 100%;
+                }
+                .a-stepper {
+                    padding-bottom: 50px;
+                }
+                @media (max-width: 600px) {
+                    .a-stepper {
+                        grid-template-columns: 36px 1fr 36px 1fr 36px;
+                        padding: 20px 16px 50px;
+                    }
+                    .a-step-circle {
+                        width: 36px;
+                        height: 36px;
+                        font-size: 0.85rem;
+                    }
+                    .a-step-label {
+                        font-size: 0.65rem;
+                        top: 46px;
+                    }
+                }
+            </style>
 
             <h1 style="text-align:center;font-size:2.2rem;font-weight:900;margin-bottom:12px;">Hoe wilt u verder?</h1>
             <p style="text-align:center;color:#64748b;font-size:1.05rem;margin-bottom:48px;">Kies hoe u een afspraak wilt maken voor uw reparatie.</p>
