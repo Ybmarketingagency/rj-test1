@@ -1,76 +1,38 @@
-// ========== MOBILE MENU (runs FIRST, wrapped to prevent errors blocking it) ==========
-(function initMobileMenu() {
-    function bindHamburger() {
-        // Direct binding on the button (more reliable than document delegation)
-        const toggleBtn = document.getElementById('mobileToggle');
-        const navBottomEl = document.querySelector('.nav-bottom');
-        if (!toggleBtn) return;
-
-        function toggle(e) {
-            if (e) { e.preventDefault(); e.stopPropagation(); }
-            toggleBtn.classList.toggle('active');
-            if (navBottomEl) navBottomEl.classList.toggle('active');
+// ========== NAVBAR SCROLL EFFECT ==========
+(function() {
+    try {
+        var navbar = document.getElementById('navbar');
+        if (navbar) {
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
         }
-
-        // Bind click + touchstart for max compatibility
-        toggleBtn.addEventListener('click', toggle);
-        toggleBtn.addEventListener('touchstart', function(e) {
-            e.preventDefault();
-            toggle(e);
-        }, { passive: false });
-
-        // Close menu on nav link click (not dropdown-toggle)
-        document.addEventListener('click', function(e) {
-            const link = e.target.closest('.nav-links a:not(.dropdown-toggle)');
-            if (link) {
-                toggleBtn.classList.remove('active');
-                if (navBottomEl) navBottomEl.classList.remove('active');
-            }
-        });
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bindHamburger);
-    } else {
-        bindHamburger();
-    }
+    } catch(err) { console.error('Navbar scroll error:', err); }
 })();
 
-// ========== NAVBAR SCROLL EFFECT ==========
-const navbar = document.getElementById('navbar');
+// ========== DESKTOP DROPDOWN MENU (hover) ==========
+(function() {
+    try {
+        // Desktop: hover already handles it via CSS
+        // Mobile: inline script handles it
+        // This only adds "close on outside click" for desktop
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                var openDropdowns = document.querySelectorAll('.dropdown.open');
+                for (var i = 0; i < openDropdowns.length; i++) {
+                    openDropdowns[i].classList.remove('open');
+                }
+            }
+        });
+    } catch(err) { console.error('Dropdown error:', err); }
+})();
 
-if (navbar) {
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
-}
-
-// Keep references for other parts of script
-const mobileToggle = document.getElementById('mobileToggle');
-const navLinks = document.getElementById('navLinks');
-const navBottom = document.querySelector('.nav-bottom');
-
-// ========== DROPDOWN MENU ==========
-document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
-    toggle.addEventListener('click', (e) => {
-        e.preventDefault();
-        const dropdown = toggle.closest('.dropdown');
-        dropdown.classList.toggle('open');
-    });
-});
-
-// Close dropdown when clicking outside
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.dropdown')) {
-        document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
-    }
-});
-
-// ========== SEARCH (Inline) ==========
+// ========== SEARCH (Inline) - wrapped in try/catch ==========
+(function() { try {
 const searchInput = document.getElementById('searchInput');
 const searchResults = document.getElementById('searchResults');
 
@@ -273,8 +235,10 @@ if (searchInput) {
         }
     });
 }
+} catch(err) { console.error('Search error:', err); } })();
 
 // ========== ACTIVE NAV LINK ON SCROLL ==========
+(function() { try {
 const sections = document.querySelectorAll('section[id]');
 
 window.addEventListener('scroll', () => {
@@ -295,8 +259,10 @@ window.addEventListener('scroll', () => {
         }
     });
 });
+} catch(err) { console.error('Active nav error:', err); } })();
 
 // ========== COUNTER ANIMATION ==========
+(function() { try {
 const counters = document.querySelectorAll('.stat-number');
 let countersAnimated = false;
 
@@ -331,8 +297,11 @@ function animateCounters() {
 
 // Fallback: start counters after 2s if observer didn't trigger
 setTimeout(() => { animateCounters(); }, 2000);
+window._animateCounters = animateCounters;
+} catch(err) { console.error('Counter error:', err); } })();
 
 // ========== SCROLL ANIMATIONS ==========
+(function() { try {
 const observerOptions = {
     threshold: 0.05,
     rootMargin: '0px 0px 0px 0px'
@@ -345,7 +314,7 @@ const observer = new IntersectionObserver((entries) => {
 
             // Trigger counter animation when hero stats are visible
             if (entry.target.closest('.hero-stats') || entry.target.classList.contains('hero-stats')) {
-                animateCounters();
+                if (window._animateCounters) window._animateCounters();
             }
 
             observer.unobserve(entry.target);
@@ -380,8 +349,10 @@ document.querySelectorAll('.services-grid, .products-grid, .tips-grid, .brands-t
         child.style.transitionDelay = `${index * 0.08}s`;
     });
 });
+} catch(err) { console.error('Scroll animations error:', err); } })();
 
 // ========== SMOOTH SCROLL FOR ALL ANCHOR LINKS ==========
+(function() { try {
 document.querySelectorAll('a[href*="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
         const href = this.getAttribute('href');
@@ -402,8 +373,10 @@ document.querySelectorAll('a[href*="#"]').forEach(anchor => {
         }
     });
 });
+} catch(err) { console.error('Smooth scroll error:', err); } })();
 
 // ========== PRODUCTEN TE KOOP (Google Sheets) ==========
+(function() { try {
 const SHEET_ID = 'JOUW_GOOGLE_SHEET_ID_HIER'; // Vervang met je echte Sheet ID
 const SHEET_NAME = 'Blad1';
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${SHEET_NAME}`;
@@ -489,7 +462,9 @@ if (shopGrid) {
 
     loadProducts();
 }
+} catch(err) { console.error('Shop error:', err); } })();
 
 // ========== INITIAL STATE ==========
-// Trigger scroll check on load
+(function() { try {
 window.dispatchEvent(new Event('scroll'));
+} catch(err) { console.error('Init error:', err); } })();
