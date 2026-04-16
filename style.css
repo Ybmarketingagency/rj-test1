@@ -2648,7 +2648,93 @@ img {
 }
 
 @media (max-width: 768px) {
-    /* Nav: hide bottom bar, show hamburger */
+    /* ===== MOBILE HEADER (simple flex, 2 rows) ===== */
+    .nav-top {
+        padding: 10px 0;
+    }
+
+    /* Container becomes flex wrap with 2 rows */
+    .nav-top-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Row 1: logo grows, hamburger on right */
+    .logo {
+        order: 1;
+        flex: 1 1 auto;
+    }
+
+    .logo-img {
+        height: 34px;
+    }
+
+    .nav-actions {
+        order: 2;
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    /* Row 2: search full width */
+    .nav-search {
+        order: 4;
+        flex: 1 1 100%;
+        display: block;
+        max-width: 100%;
+        width: 100%;
+        margin-top: 4px;
+    }
+
+    .search-inline input {
+        padding: 10px 44px 10px 14px;
+        font-size: 0.9rem;
+    }
+
+    .search-inline-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* Action buttons on mobile: icon-only round buttons */
+    .nav-actions .btn-text {
+        display: none !important;
+    }
+
+    .nav-actions .btn {
+        padding: 0 !important;
+        border-radius: 50% !important;
+        width: 38px !important;
+        height: 38px !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        min-width: 38px;
+    }
+
+    .nav-actions .btn i {
+        margin: 0;
+    }
+
+    .nav-actions .mp-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    /* Hamburger - order 3 so it appears right after actions */
+    .mobile-toggle {
+        order: 3;
+        display: flex !important;
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        flex-shrink: 0;
+    }
+
+    /* ===== NAV BOTTOM (hamburger menu content) ===== */
     .nav-bottom {
         display: none;
     }
@@ -2656,13 +2742,16 @@ img {
     .nav-bottom.active {
         display: block;
         background: var(--white);
+        border-top: 1px solid var(--light-3);
         border-bottom: 3px solid var(--primary);
+        animation: slideDown 0.25s ease;
     }
 
     .nav-bottom.active .nav-links {
         display: flex;
         flex-direction: column;
         align-items: stretch;
+        padding: 8px 0;
     }
 
     .nav-bottom.active .nav-links > li > a {
@@ -2672,79 +2761,7 @@ img {
         color: var(--dark);
     }
 
-    /* Mobile header: 2 rows */
-    .nav-top {
-        padding: 10px 0;
-    }
-
-    .nav-top-inner {
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        grid-template-areas:
-            "logo actions hamburger"
-            "search search search";
-        gap: 8px 6px;
-        align-items: center;
-    }
-
-    .logo {
-        grid-area: logo;
-    }
-
-    .nav-actions {
-        grid-area: actions;
-        justify-self: end;
-        gap: 6px;
-    }
-
-    .nav-search {
-        grid-area: search;
-        display: block;
-        max-width: 100%;
-        width: 100%;
-        margin-top: 4px;
-    }
-
-    .mobile-toggle {
-        grid-area: hamburger;
-    }
-
-    .logo-img {
-        height: 32px;
-    }
-
-    .search-inline input {
-        padding: 10px 40px 10px 14px;
-        font-size: 0.85rem;
-    }
-
-    .search-inline-btn {
-        width: 32px;
-        height: 32px;
-    }
-
-    /* Hide button text on mobile, show only icons */
-    .nav-actions .btn-text {
-        display: none;
-    }
-
-    .nav-actions .btn {
-        padding: 8px;
-        border-radius: 50%;
-        width: 36px;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0;
-    }
-
-    /* Hamburger menu icon */
-    .mobile-toggle {
-        display: flex;
-    }
-
-    /* Dropdown in mobile */
+    /* Dropdown in mobile accordion */
     .dropdown-menu {
         position: static;
         background: var(--light);
@@ -2769,7 +2786,7 @@ img {
     }
 
     @keyframes slideDown {
-        from { opacity: 0; transform: translateY(-10px); }
+        from { opacity: 0; transform: translateY(-8px); }
         to { opacity: 1; transform: translateY(0); }
     }
 

@@ -1,46 +1,53 @@
+// ========== MOBILE MENU (runs FIRST, wrapped to prevent errors blocking it) ==========
+(function initMobileMenu() {
+    function bindHamburger() {
+        // Direct binding on the button (more reliable than document delegation)
+        const toggleBtn = document.getElementById('mobileToggle');
+        const navBottomEl = document.querySelector('.nav-bottom');
+        if (!toggleBtn) return;
+
+        function toggle(e) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            toggleBtn.classList.toggle('active');
+            if (navBottomEl) navBottomEl.classList.toggle('active');
+        }
+
+        // Bind click + touchstart for max compatibility
+        toggleBtn.addEventListener('click', toggle);
+        toggleBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            toggle(e);
+        }, { passive: false });
+
+        // Close menu on nav link click (not dropdown-toggle)
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('.nav-links a:not(.dropdown-toggle)');
+            if (link) {
+                toggleBtn.classList.remove('active');
+                if (navBottomEl) navBottomEl.classList.remove('active');
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindHamburger);
+    } else {
+        bindHamburger();
+    }
+})();
+
 // ========== NAVBAR SCROLL EFFECT ==========
 const navbar = document.getElementById('navbar');
 
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
-
-// ========== MOBILE MENU (event delegation for robustness) ==========
-document.addEventListener('click', function(e) {
-    const toggle = e.target.closest('#mobileToggle');
-    if (toggle) {
-        e.preventDefault();
-        e.stopPropagation();
-        toggle.classList.toggle('active');
-        const navBottom = document.querySelector('.nav-bottom');
-        if (navBottom) navBottom.classList.toggle('active');
-        return;
-    }
-
-    // Close menu on link click (not dropdown-toggle)
-    const link = e.target.closest('.nav-links a:not(.dropdown-toggle)');
-    if (link) {
-        const toggle = document.getElementById('mobileToggle');
-        const navBottom = document.querySelector('.nav-bottom');
-        if (toggle) toggle.classList.remove('active');
-        if (navBottom) navBottom.classList.remove('active');
-        return;
-    }
-
-    // Close menu when tapping outside navbar
-    if (!e.target.closest('.navbar')) {
-        const navBottom = document.querySelector('.nav-bottom');
-        const toggle = document.getElementById('mobileToggle');
-        if (navBottom && navBottom.classList.contains('active')) {
-            navBottom.classList.remove('active');
-            if (toggle) toggle.classList.remove('active');
+if (navbar) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
         }
-    }
-});
+    });
+}
 
 // Keep references for other parts of script
 const mobileToggle = document.getElementById('mobileToggle');
