@@ -70,6 +70,46 @@
             </div>
         </div>
     </nav>
+    <script>
+    (function() {
+        function initHamburger() {
+            var btn = document.getElementById('mobileToggle');
+            var navBottom = document.querySelector('.nav-bottom');
+            if (!btn || !navBottom) return;
+            var handler = function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                btn.classList.toggle('active');
+                navBottom.classList.toggle('active');
+            };
+            btn.onclick = handler;
+            btn.addEventListener('touchstart', handler, { passive: false });
+
+            // Dropdown toggles inside mobile menu
+            var dropdownToggles = navBottom.querySelectorAll('.dropdown-toggle');
+            for (var i = 0; i < dropdownToggles.length; i++) {
+                dropdownToggles[i].onclick = function(e) {
+                    e.preventDefault();
+                    this.parentElement.classList.toggle('open');
+                };
+            }
+
+            // Close menu when clicking a regular nav link
+            var navLinks = navBottom.querySelectorAll('.nav-links a:not(.dropdown-toggle)');
+            for (var j = 0; j < navLinks.length; j++) {
+                navLinks[j].addEventListener('click', function() {
+                    btn.classList.remove('active');
+                    navBottom.classList.remove('active');
+                });
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initHamburger);
+        } else {
+            initHamburger();
+        }
+    })();
+    </script>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
