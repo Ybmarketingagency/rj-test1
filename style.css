@@ -125,6 +125,19 @@ img {
     box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
 }
 
+.btn-marktplaats {
+    background: #0066CC;
+    color: var(--white);
+    border-color: #0066CC;
+}
+
+.btn-marktplaats:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 102, 204, 0.35);
+    background: #0052a3;
+    border-color: #0052a3;
+}
+
 .btn-lg {
     padding: 16px 32px;
     font-size: 1rem;
@@ -2640,21 +2653,55 @@ img {
         color: var(--dark);
     }
 
-    .nav-search {
-        display: none;
+    /* Mobile header: 2 rows */
+    .nav-top {
+        padding: 10px 0;
     }
 
     .nav-top-inner {
-        gap: 8px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas:
+            "logo actions hamburger"
+            "search search search";
+        gap: 8px 6px;
+        align-items: center;
     }
 
-    .logo-img {
-        height: 34px;
+    .logo {
+        grid-area: logo;
     }
 
     .nav-actions {
+        grid-area: actions;
+        justify-self: end;
         gap: 6px;
-        margin-left: auto;
+    }
+
+    .nav-search {
+        grid-area: search;
+        display: block;
+        max-width: 100%;
+        width: 100%;
+        margin-top: 4px;
+    }
+
+    .mobile-toggle {
+        grid-area: hamburger;
+    }
+
+    .logo-img {
+        height: 32px;
+    }
+
+    .search-inline input {
+        padding: 10px 40px 10px 14px;
+        font-size: 0.85rem;
+    }
+
+    .search-inline-btn {
+        width: 32px;
+        height: 32px;
     }
 
     /* Hide button text on mobile, show only icons */
@@ -2663,10 +2710,10 @@ img {
     }
 
     .nav-actions .btn {
-        padding: 10px;
+        padding: 8px;
         border-radius: 50%;
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2676,7 +2723,6 @@ img {
     /* Hamburger menu icon */
     .mobile-toggle {
         display: flex;
-        margin-left: 2px;
     }
 
     /* Dropdown in mobile */
@@ -2714,7 +2760,7 @@ img {
     }
 
     .hero-content {
-        padding: 130px 24px 60px;
+        padding: 170px 24px 60px;
     }
 
     .hero-visual {
