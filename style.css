@@ -126,16 +126,35 @@ img {
 }
 
 .btn-marktplaats {
-    background: #0066CC;
-    color: var(--white);
-    border-color: #0066CC;
+    background: #fff;
+    color: var(--dark);
+    border-color: #e2e8f0;
+    padding: 6px 16px !important;
+    gap: 8px;
 }
 
 .btn-marktplaats:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 102, 204, 0.35);
-    background: #0052a3;
-    border-color: #0052a3;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    border-color: var(--primary);
+}
+
+.mp-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+/* On mobile (icon-only round button), make image fit better */
+@media (max-width: 768px) {
+    .nav-actions .btn-marktplaats {
+        padding: 0 !important;
+    }
+    .nav-actions .btn-marktplaats .mp-icon {
+        width: 24px;
+        height: 24px;
+    }
 }
 
 .btn-lg {
