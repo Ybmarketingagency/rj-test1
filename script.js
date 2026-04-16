@@ -10,26 +10,60 @@ window.addEventListener('scroll', () => {
 });
 
 // ========== MOBILE MENU ==========
+function initMobileMenu() {
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navBottom = document.querySelector('.nav-bottom');
+
+    if (!mobileToggle) return;
+
+    // Toggle function
+    function toggleMenu(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        mobileToggle.classList.toggle('active');
+        if (navBottom) navBottom.classList.toggle('active');
+    }
+
+    // Support both click and touch
+    mobileToggle.addEventListener('click', toggleMenu);
+    mobileToggle.addEventListener('touchend', function(e) {
+        e.preventDefault();
+        toggleMenu();
+    }, { passive: false });
+
+    // Close menu on link click (but not dropdown toggles)
+    if (navLinks) {
+        navLinks.querySelectorAll('a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                if (navBottom) navBottom.classList.remove('active');
+            });
+        });
+    }
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.navbar') && navBottom && navBottom.classList.contains('active')) {
+            mobileToggle.classList.remove('active');
+            navBottom.classList.remove('active');
+        }
+    });
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobileMenu);
+} else {
+    initMobileMenu();
+}
+
+// Keep these references for other parts of script
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
 const navBottom = document.querySelector('.nav-bottom');
-
-if (mobileToggle) {
-    mobileToggle.addEventListener('click', () => {
-        mobileToggle.classList.toggle('active');
-        if (navBottom) navBottom.classList.toggle('active');
-    });
-}
-
-// Close menu on link click (but not dropdown toggles)
-if (navLinks) {
-    navLinks.querySelectorAll('a:not(.dropdown-toggle)').forEach(link => {
-        link.addEventListener('click', () => {
-            mobileToggle.classList.remove('active');
-            if (navBottom) navBottom.classList.remove('active');
-        });
-    });
-}
 
 // ========== DROPDOWN MENU ==========
 document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
