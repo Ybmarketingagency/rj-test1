@@ -2679,20 +2679,24 @@ img {
 
     .nav-top-inner {
         display: grid;
-        grid-template-columns: auto 1fr auto;
+        grid-template-columns: minmax(0, 1fr) auto auto;
         grid-template-areas:
             "logo actions hamburger"
             "search search search";
-        gap: 8px 6px;
+        gap: 10px 8px;
         align-items: center;
     }
 
     .logo {
         grid-area: logo;
+        min-width: 0;
     }
 
     .nav-actions {
         grid-area: actions;
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
         justify-self: end;
         gap: 6px;
     }
@@ -2702,25 +2706,37 @@ img {
         display: block;
         max-width: 100%;
         width: 100%;
-        margin-top: 4px;
+        min-width: 0;
+        margin-top: 6px;
     }
 
     .mobile-toggle {
         grid-area: hamburger;
+        justify-self: end;
     }
 
     .logo-img {
-        height: 32px;
+        height: 30px;
+        max-width: 150px;
+    }
+
+    .search-results {
+        max-height: min(55vh, 320px);
+    }
+
+    .search-inline {
+        min-width: 0;
     }
 
     .search-inline input {
-        padding: 10px 40px 10px 14px;
+        min-height: 44px;
+        padding: 10px 44px 10px 14px;
         font-size: 0.85rem;
     }
 
     .search-inline-btn {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
     }
 
     /* Hide button text on mobile, show only icons */
@@ -2731,8 +2747,9 @@ img {
     .nav-actions .btn {
         padding: 8px;
         border-radius: 50%;
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
         display: flex;
         align-items: center;
         justify-content: center;

@@ -2,6 +2,8 @@
 (function() {
     var searchInput = document.getElementById('searchInput');
     var searchResults = document.getElementById('searchResults');
+    var searchForm = searchInput ? searchInput.closest('form') : null;
+    var searchButton = searchForm ? searchForm.querySelector('.search-inline-btn') : null;
     if (!searchInput || !searchResults) return;
 
     // Detect if in subfolder
@@ -141,12 +143,13 @@
         { title: 'Laptops & MacBooks', url: base + 'producten/laptops-macbooks.html', icon: 'fas fa-laptop', brand: 'kopen' }
     ];
 
-    function render(q) {
+    function getMatches(q) {
         if (!q || q.length < 1) {
-            searchResults.innerHTML = '';
-            return;
+            return [];
         }
-        var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+
+        var normalizedQuery = q.toLowerCase().trim();
+        var words = normalizedQuery.split(/\s+/).filter(Boolean);
         var matches = [];
         for (var i = 0; i < data.length; i++) {
             var item = data[i];
@@ -159,15 +162,23 @@
                 // Score
                 var score = 20;
                 var titleLower = item.title.toLowerCase();
-                if (titleLower === q.toLowerCase()) score = 100;
-                else if (titleLower.indexOf(q.toLowerCase()) === 0) score = 80;
-                else if (titleLower.indexOf(q.toLowerCase()) !== -1) score = 60;
+                if (titleLower === normalizedQuery) score = 100;
+                else if (titleLower.indexOf(normalizedQuery) === 0) score = 80;
+                else if (titleLower.indexOf(normalizedQuery) !== -1) score = 60;
                 matches.push({ item: item, score: score });
             }
         }
         matches.sort(function(a, b) { return b.score - a.score; });
-        matches = matches.slice(0, 10);
+        return matches.slice(0, 10);
+    }
 
+    function render(q) {
+        if (!q || q.length < 1) {
+            searchResults.innerHTML = '';
+            return [];
+        }
+
+        var matches = getMatches(q);
         if (matches.length === 0) {
             searchResults.innerHTML = '<div class="search-no-results">Geen resultaten voor "' + q + '"</div>';
         } else {
@@ -178,11 +189,46 @@
             }
             searchResults.innerHTML = html;
         }
+
+        return matches;
+    }
+
+    function submitSearch() {
+        var query = searchInput.value.trim();
+        if (!query) {
+            searchInput.focus();
+            return;
+        }
+
+        var matches = render(query);
+        if (matches.length > 0) {
+            window.location.href = matches[0].item.url;
+        }
     }
 
     searchInput.addEventListener('input', function() {
         render(searchInput.value.trim());
     });
+
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            submitSearch();
+        }
+    });
+
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitSearch();
+        });
+    }
+
+    if (searchButton) {
+        searchButton.addEventListener('click', function() {
+            submitSearch();
+        });
+    }
 
     // Close on outside click
     document.addEventListener('click', function(e) {
