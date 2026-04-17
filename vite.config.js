@@ -19,7 +19,30 @@ function getHtmlEntries(dir, base = '') {
   return entries;
 }
 
+function copyStandaloneScripts() {
+  const filesToCopy = ['script.js', 'search-data.js'];
+
+  return {
+    name: 'copy-standalone-scripts',
+    writeBundle() {
+      const distDir = resolve(__dirname, 'dist');
+
+      for (const fileName of filesToCopy) {
+        const sourcePath = resolve(__dirname, fileName);
+        const targetPath = resolve(distDir, fileName);
+
+        if (!fs.existsSync(sourcePath)) {
+          continue;
+        }
+
+        fs.copyFileSync(sourcePath, targetPath);
+      }
+    },
+  };
+}
+
 export default defineConfig({
+  plugins: [copyStandaloneScripts()],
   build: {
     rollupOptions: {
       input: getHtmlEntries(resolve(__dirname)),
